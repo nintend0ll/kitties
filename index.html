@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="El portfolio de Agustina Montoro, presentado como un escritorio inspirado en KDE Plasma."
+    />
+    <meta name="theme-color" content="#26242b" />
+    <title>agustina@KDE Plasma — portfolio</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="desktop" aria-label="Escritorio de Agustina">
+      <header class="topbar">
+        <div class="topbar__left">
+          <a class="brand" href="#inicio" aria-label="Inicio">
+            <img class="brand__mark" src="assets/favicon.svg" alt="" />
+            <span class="brand__name">KDE Plasma</span>
+          </a>
+          <nav class="workspaces" aria-label="Espacios de trabajo">
+            <button
+              class="workspace is-active"
+              type="button"
+              data-workspace="1"
+              aria-label="Espacio de trabajo 1"
+              aria-pressed="true"
+            >
+              一
+            </button>
+            <button
+              class="workspace"
+              type="button"
+              data-workspace="2"
+              aria-label="Espacio de trabajo 2"
+              aria-pressed="false"
+            >
+              二
+            </button>
+            <button
+              class="workspace"
+              type="button"
+              data-workspace="3"
+              aria-label="Espacio de trabajo 3"
+              aria-pressed="false"
+            >
+              三
+            </button>
+            <button
+              class="workspace"
+              type="button"
+              data-workspace="4"
+              aria-label="Espacio de trabajo 4"
+              aria-pressed="false"
+            >
+              四
+            </button>
+          </nav>
+        </div>
+
+        <a class="topbar__title" href="#inicio">agustina@KDE Plasma: ~</a>
+
+        <div class="system-tray" aria-label="Estado del sistema">
+          <span class="tray-divider" aria-hidden="true"></span>
+          <span class="tray-item tray-clock" id="clock">--:--</span>
+          <span class="tray-item tray-date" id="date">---</span>
+        </div>
+      </header>
+
+      <section class="desktop-area" id="inicio">
+        <section
+          class="window terminal-window"
+          id="terminal-window"
+          data-workspace="1"
+          aria-labelledby="terminal-title"
+        >
+          <div class="window-bar">
+            <div class="window-controls" aria-hidden="true">
+              <span class="window-control window-control--close"></span>
+              <span class="window-control window-control--min"></span>
+              <span class="window-control window-control--max"></span>
+            </div>
+            <h1 class="window-title" id="terminal-title">
+              kitty — agustina@kde-plasma
+            </h1>
+          </div>
+          <div class="terminal-content">
+            <div
+              class="terminal-output"
+              id="terminal-output"
+              aria-live="polite"
+            ></div>
+            <form class="terminal-input" id="terminal-form" autocomplete="off">
+              <label class="prompt" for="command-input"
+                >agustina@kde-plasma</label
+              >
+              <span class="path"> ~ </span><span class="dollar">$</span>
+              <input
+                id="command-input"
+                name="command"
+                type="text"
+                aria-label="Escribí un comando"
+                spellcheck="false"
+              />
+            </form>
+          </div>
+          <div id="terminal-templates" hidden>
+            <div id="intro">
+              <div class="terminal-intro">
+                <p class="terminal-command">
+                  <span class="prompt">agustina@kde-plasma</span
+                  ><span class="path"> ~ </span
+                  ><span class="dollar">$</span> fastfetch
+                </p>
+                <div class="fetch-grid">
+                  <pre class="ascii-cat" aria-label="Dibujo de un gato">
+ /\_/\
+( o.o )
+ &gt; ^ &lt;</pre
+                  >
+                  <div class="fetch-info">
+                    <p>
+                      <span class="fetch-key">user</span
+                      ><span class="fetch-value">Agustina S. Montoro</span>
+                    </p>
+                    <p>
+                      <span class="fetch-key">os</span
+                      ><span class="fetch-value">Fedora Linux</span>
+                    </p>
+                    <p>
+                      <span class="fetch-key">shell</span
+                      ><span class="fetch-value">zsh</span>
+                    </p>
+                    <p>
+                      <span class="fetch-key">terminal</span
+                      ><span class="fetch-value">kitty</span>
+                    </p>
+                    <p>
+                      <span class="fetch-key">de</span
+                      ><span class="fetch-value">KDE Plasma</span>
+                    </p>
+                    <div class="color-palette" aria-label="Paleta de colores">
+                      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="about">
+              <p>agustina sánchez</p>
+              <p>student / dev in progress</p>
+              <p>
+                i like building weird digital thingys, music, videogames, anime
+              </p>
+            </div>
+            <div id="projects">
+              <p>this site</p>
+              <p>
+                more in my
+                <a
+                  href="https://github.com/nintend0ll"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >github</a
+                >
+              </p>
+            </div>
+            <div id="contact">
+              <p>
+                <a
+                  href="https://github.com/nintend0ll"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >github</a
+                >
+              </p>
+              <p>
+                <a
+                  href="https://www.linkedin.com/in/agustina-sanchez-montoro/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >linkedin</a
+                >
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="window profile-window"
+          id="welcome-window"
+          data-workspace="1"
+          aria-labelledby="profile-title"
+        >
+          <div class="window-bar window-bar--compact">
+            <div class="window-controls" aria-hidden="true">
+              <span class="window-control window-control--close"></span>
+              <span class="window-control window-control--min"></span>
+              <span class="window-control window-control--max"></span>
+            </div>
+            <h2 class="window-title" id="profile-title">~/welcome.txt</h2>
+          </div>
+          <div class="profile-content">
+            <div class="profile-copy">
+              <span class="eyebrow">PORTFOLIO PERSONAL</span>
+              <h2>
+                hi, soy<br /><span class="profile-name"
+                  >Agustina.<span class="profile-sparkle" aria-hidden="true"
+                    >✳</span
+                  ></span
+                >
+              </h2>
+              <p>mi espacio en la web, working on this... stay tuned! heh</p>
+              <a
+                href="https://asmontoro.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+                class="text-link"
+                >portfolio<span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="window ascii-window"
+          id="ascii-window"
+          data-workspace="2"
+          aria-labelledby="ascii-title"
+          hidden
+        >
+          <div class="window-bar">
+            <div class="window-controls" aria-hidden="true">
+              <span class="window-control window-control--close"></span>
+              <span class="window-control window-control--min"></span>
+              <span class="window-control window-control--max"></span>
+            </div>
+            <h2 class="window-title" id="ascii-title">~/ascii.txt</h2>
+            <button
+              class="window-menu ascii-window-close"
+              type="button"
+              aria-label="Cerrar ascii.txt"
+              data-close-ascii
+            >
+              ×
+            </button>
+          </div>
+          <div class="ascii-window-content">
+            <pre class="desktop-ascii" aria-label="Arte ASCII">
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢳⠀⠀⠀⠀⢢⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢘⡄⠀⠀⠀⠀⢃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠃⠀⠀⠀⠀⢨⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡸⠀⠀⠀⠀⠀⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⢁⠂⠀⠀⠀⠀⠀⢠⣆⠀⠀⠀⠀⠀⢀⠔⠉⠠⠉⠰⡘⢠⠍⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⠀⠀⠀⣰⠎⠀⠀⠀⠀⠀⠀⠈⠁⠀⠀⠀⠀⠀⠎⠀⠀⠀⠁⠀⢯⢄⠴⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠺⠆⠈⠃⣮⡁⠀⠀⠀⢀⡞⢀⠀⠀⠀⠀⠀⠯⠇⠀⡀⠀⠀⠀⠸⡧⢛⠩⠑⡀⢠⣸⠀⡠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠟⠀⣸⡷⠀⠀⠀⡼⠀⠀⢡⠀⠀⣤⣤⠀⠀⠨⣿⠆⠀⠀⠀⠑⠤⠤⠜⠁⢰⠃⠐⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠘⣗⠀⠀⠠⡇⠀⠀⢸⠀⣠⠌⠉⠀⠀⠀⠀⠀⠀⠾⠀⠀⠀⠀⠀⡂⡞⠄⡸⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠋⠀⠶⡀⠀⠀⠀⠀⢻⡄⠀⠀⢗⡀⠀⣸⠀⠰⡲⠀⠿⠀⠀⠀⣴⡵⠀⠀⠀⠀⠀⢐⡜⡀⣁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⠆⠠⣶⠀⠠⠶⠠⣦⠈⢳⣠⠀⠈⣆⠀⡯⠀⠀⣦⠀⡈⢀⣤⡄⠀⠀⠀⠀⠀⠀⢠⠞⠊⠀⠀⠈⠳⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡆⠀⠀⢀⣤⡀⢖⡄⠀⠀⠀⠀⠹⣆⡀⠙⡂⢰⡀⠀⠀⣠⣷⣆⠉⠐⠀⠻⠗⠀⠀⡰⠋⢀⡔⠀⢲⡀⠀⣏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⢷⣀⠀⠈⠋⠀⣀⠀⠀⠀⠀⣁⡐⢈⡳⡂⠹⡄⢧⢂⣸⠹⢋⢠⢣⢳⣠⠀⠀⣡⠎⠀⠀⠘⣧⢒⠘⢀⡠⠋⢀⡀⣀⡄⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⢦⡀⠀⠀⠘⠁⠀⠠⢸⣿⡍⠻⠒⢿⣦⠹⡄⢻⡟⠀⠘⡀⠘⣠⡣⣠⠞⠁⠀⠀⠀⠀⢈⠈⢉⠁⠀⠀⠈⢁⠙⠁⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠶⡼⣕⠲⠦⢤⣀⣀⠘⢿⡵⡂⠀⠀⠉⠑⢎⣿⠁⠀⠀⠀⡆⣿⢾⡫⠠⣀⣤⡴⠿⢛⠿⡿⣿⠆⠀⣀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⢶⣬⡳⣲⠢⣍⢳⡀⣷⠁⠀⡀⠀⠀⠄⢿⡀⠀⠀⠠⠁⣿⢽⣴⠿⠛⠁⠀⠈⠀⣰⡷⢁⠔⡪⠂⠐⢀⣨⠖⠂⠉⠉⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠍⠉⢛⠳⢔⣧⠘⣧⠀⢄⠀⡀⠀⠚⡷⠁⠀⠀⣰⣿⠏⠑⠠⠀⠀⠀⠠⣪⢟⣴⣗⣁⠦⠴⠛⣉⢀⡀⢤⡀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡠⢴⡲⣞⢲⣒⡲⢤⡤⢬⢆⡙⠷⡌⠳⣄⠂⠀⠀⠂⠶⡄⢠⣆⡿⠁⠀⠀⠀⢠⠔⠈⡡⢃⠊⠔⠀⠁⠐⠊⠽⣂⠉⠈⠑⠨⡺⡄⡀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⢠⠜⣃⣨⡧⡽⠞⠙⠓⠚⠑⠘⠚⠓⠤⡵⢠⣛⡲⣦⡀⢤⡔⣷⡜⣿⣡⡀⠐⠀⢀⢨⣠⣖⣑⠚⠶⢶⡶⢖⡤⠤⣄⠉⠐⠂⠐⠂⠓⠳⣅⠀
+⠀⠀⠀⠀⠀⠀⠀⣠⣿⠲⠋⠁⠀⢀⡤⣲⠲⠆⢶⠻⠖⢚⡴⠞⠉⠈⠀⠍⠻⣛⢯⣽⣻⡣⠯⠴⣶⠍⠉⠉⠀⠊⠉⠉⢟⣶⣌⡳⣬⡛⣦⠝⡄⠀⠀⠀⠀⠀⠀⠑
+⠀⠀⠀⢀⣀⠤⠞⠋⠁⠀⠀⢀⠔⠃⡡⠴⣱⠖⠉⠠⣰⣏⡤⠊⡀⠚⢁⠀⠐⣴⢯⣭⣾⢮⢮⡹⢶⠆⠀⠐⢀⠀⠈⠀⢢⣘⡹⣿⣿⡝⢶⣽⢻⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠋⣤⣪⡴⠋⠁⠀⠠⣺⣿⠝⣀⢀⡠⢉⣀⣠⣦⣴⠿⢻⠃⠡⠁⢌⠢⡂⠴⢄⠠⠤⠄⠴⠦⣔⣺⣿⣯⡙⠆⢻⣾⠀⠀⠀⢠⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⣀⣴⣿⡿⠞⠋⠁⠀⠀⠐⠑⠀⣿⣯⣴⢾⢿⣿⢿⣿⣿⢿⠏⠠⠁⡐⠀⡀⠰⠌⢷⣦⣶⡧⣤⡶⠚⢛⢛⠋⢩⢲⠀⠀⢸⡇⠀⠀⣀⡀⠃⠀⠀
+⠀⠀⠀⠀⠈⠉⠋⠉⠉⠀⠀⠀⠀⠀⠀⠀⢨⡴⢇⣧⡁⠒⠛⠹⣹⡿⢋⢿⣾⡇⣘⡀⠄⠀⠄⠁⡚⠼⢟⠮⣿⡹⢺⣧⣛⢊⢁⣀⠁⠸⠛⠜⣀⠀⢀⡉⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⠀⠀⠀⠀⠀⡏⠘⢇⢸⠏⠀⣬⡾⣿⣹⢛⣦⣾⢿⣌⢇⡘⠄⠘⡀⣷⣿⣃⠀⠈⠳⣏⣀⠙⡲⣌⠋⠉⣎⠆⠀⣉⡴⠊⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠃⠀⠞⠂⠀⠀⢻⣆⣀⣀⡠⣾⡟⠀⡀⠿⢦⡙⢫⢼⢟⣾⣶⢣⣰⢿⣾⠟⠈⠹⢦⡀⠙⣮⢥⠀⠨⡳⣜⠁⡖⢆⠲⠃⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⣾⡇⠀⠀⠀⠀⠈⠉⠉⣸⡟⢀⢙⠋⠀⢈⣁⡘⠛⠐⠹⣻⣿⢿⣿⠏⠀⠀⠀⠠⢿⡀⢈⢧⠓⠀⠘⠝⣷⣌⠁⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⡀⣿⠁⡀⠀⠀⠀⠈⠋⠂⠀⠀⠀⠁⠙⠹⠘⠀⠀⠀⠀⠀⠙⡇⠀⢹⣧⠀⠀⠈⢌⣿⡆⢃⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣌⡁⣷⠉⠤⠤⢠⡴⠶⣶⣤⠀⠀⠀⠀⠀⠀⢲⠆⣤⡟⠀⡇⠀⢈⢻⡄⠀⠀⠀⢻⣷⡜⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣷⢻⡀⠀⠢⢺⣩⡇⠀⢹⡆⠀⠀⠀⠀⠀⠀⠀⠐⢆⡉⠡⠞⠀⠀⠘⣸⡇⠀⠀⠀⠀⣿⣱⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⡼⠳⣤⣀⠄⣂⣀⡤⠚⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⡇⠀⠀⠀⢰⣿⡇⠆⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠁⢏⠨⣯⠉⠹⠆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠁⠀⠀⠀⢸⣿⠄⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣾⠋⠀⠀⠀⠀⣾⡿⠌⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⠇⠀⠀⠀⠀⠀⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠖⠉⠀⠀⠀⠀⠀⢀⣾⣿⠂⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⣟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⡿⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⢤⣾⣿⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢤⣤⣶⡿⠞⠟⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</pre
+            >
+          </div>
+        </section>
+
+        <div
+          class="desktop-shortcuts"
+          data-workspace="1"
+          aria-label="Accesos rápidos"
+        >
+          <a
+            class="shortcut"
+            href="https://agustinasmontoro.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span class="shortcut-icon shortcut-icon--folder">▰</span>
+            <span>portfolio.url</span>
+          </a>
+          <a class="shortcut" href="#command-input" aria-label="Abrir terminal">
+            <span class="shortcut-icon shortcut-icon--terminal">$_</span>
+            <span>terminal</span>
+          </a>
+          <button
+            class="shortcut ascii-shortcut"
+            type="button"
+            data-open-ascii
+            aria-controls="ascii-window"
+            aria-expanded="false"
+          >
+            <span class="shortcut-icon shortcut-icon--text">TXT</span>
+            <span>ascii.txt</span>
+          </button>
+        </div>
+
+        <div class="taskbar" role="group" aria-label="Barra de tareas">
+          <button
+            class="taskbar-button is-open is-focused"
+            type="button"
+            data-taskbar-target="terminal-window"
+            aria-label="Mostrar terminal"
+            title="Terminal"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.75" y="4.75" width="16.5" height="14.5" rx="2.25" />
+              <path d="m7.5 9 3 2.75-3 2.75M13 14.5h3.5" />
+            </svg>
+          </button>
+          <button
+            class="taskbar-button is-open"
+            type="button"
+            data-taskbar-target="welcome-window"
+            aria-label="Mostrar welcome.txt"
+            title="welcome.txt"
+          >
+            <img src="assets/favicon.svg" alt="" />
+          </button>
+          <button
+            class="taskbar-button"
+            type="button"
+            data-taskbar-target="ascii-window"
+            aria-label="Abrir ascii.txt"
+            title="ascii.txt"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4.5" width="16" height="15" rx="2.25" />
+              <path d="M7.5 8.5h9M7.5 12h3m3 0h3m-9 3.5h9" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
