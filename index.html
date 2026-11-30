@@ -75,10 +75,25 @@
           aria-labelledby="terminal-title"
         >
           <div class="window-bar">
-            <div class="window-controls" aria-hidden="true">
-              <span class="window-control window-control--close"></span>
-              <span class="window-control window-control--min"></span>
-              <span class="window-control window-control--max"></span>
+            <div class="window-controls" role="group" aria-label="Controles de terminal">
+              <button
+                class="window-control window-control--min"
+                type="button"
+                data-window-action="minimize"
+                data-window-target="terminal-window"
+                aria-label="Minimizar terminal"
+              >
+                <span aria-hidden="true">−</span>
+              </button>
+              <button
+                class="window-control window-control--close"
+                type="button"
+                data-window-action="close"
+                data-window-target="terminal-window"
+                aria-label="Cerrar terminal"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
             </div>
             <h1 class="window-title" id="terminal-title">
               kitty — agustina@kde-plasma
@@ -193,12 +208,27 @@
           aria-labelledby="profile-title"
         >
           <div class="window-bar window-bar--compact">
-            <div class="window-controls" aria-hidden="true">
-              <span class="window-control window-control--close"></span>
-              <span class="window-control window-control--min"></span>
-              <span class="window-control window-control--max"></span>
-            </div>
             <h2 class="window-title" id="profile-title">~/welcome.txt</h2>
+            <div class="window-controls" role="group" aria-label="Controles de welcome.txt">
+              <button
+                class="window-control window-control--min"
+                type="button"
+                data-window-action="minimize"
+                data-window-target="welcome-window"
+                aria-label="Minimizar welcome.txt"
+              >
+                <span aria-hidden="true">−</span>
+              </button>
+              <button
+                class="window-control window-control--close"
+                type="button"
+                data-window-action="close"
+                data-window-target="welcome-window"
+                aria-label="Cerrar welcome.txt"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
           </div>
           <div class="profile-content">
             <div class="profile-copy">
@@ -230,20 +260,27 @@
           hidden
         >
           <div class="window-bar">
-            <div class="window-controls" aria-hidden="true">
-              <span class="window-control window-control--close"></span>
-              <span class="window-control window-control--min"></span>
-              <span class="window-control window-control--max"></span>
-            </div>
             <h2 class="window-title" id="ascii-title">~/ascii.txt</h2>
-            <button
-              class="window-menu ascii-window-close"
-              type="button"
-              aria-label="Cerrar ascii.txt"
-              data-close-ascii
-            >
-              ×
-            </button>
+            <div class="window-controls" role="group" aria-label="Controles de ascii.txt">
+              <button
+                class="window-control window-control--min"
+                type="button"
+                data-window-action="minimize"
+                data-window-target="ascii-window"
+                aria-label="Minimizar ascii.txt"
+              >
+                <span aria-hidden="true">−</span>
+              </button>
+              <button
+                class="window-control window-control--close"
+                type="button"
+                data-window-action="close"
+                data-window-target="ascii-window"
+                aria-label="Cerrar ascii.txt"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
           </div>
           <div class="ascii-window-content">
             <pre class="desktop-ascii" aria-label="Arte ASCII">

@@ -128,15 +128,30 @@ const draggableWindows = desktopArea.querySelectorAll(".window");
 const taskbarButtons = document.querySelectorAll(".taskbar-button");
 const workspaceButtons = document.querySelectorAll(".workspace");
 const workspaceElements = desktopArea.querySelectorAll("[data-workspace]");
+const terminalWindow = document.querySelector("#terminal-window");
+const welcomeWindow = document.querySelector("#welcome-window");
 const asciiWindow = document.querySelector("#ascii-window");
 const openAsciiButton = document.querySelector("[data-open-ascii]");
-const closeAsciiButton = document.querySelector("[data-close-ascii]");
-const asciiTaskbarButton = document.querySelector(
-  '[data-taskbar-target="ascii-window"]',
+const windowActionButtons = document.querySelectorAll("[data-window-action]");
+const taskbarButtonByWindowId = new Map(
+  Array.from(taskbarButtons, (button) => [
+    button.dataset.taskbarTarget,
+    button,
+  ]),
+);
+const closeButtonByWindowId = new Map(
+  Array.from(windowActionButtons)
+    .filter((button) => button.dataset.windowAction === "close")
+    .map((button) => [button.dataset.windowTarget, button]),
 );
 let highestWindowZIndex = 1;
 let currentWorkspace = "1";
-let asciiWindowOpen = true;
+const openWindows = new Set([
+  "terminal-window",
+  "welcome-window",
+  "ascii-window",
+]);
+const minimizedWindows = new Set();
 const lastFocusedWindowByWorkspace = {
   1: "terminal-window",
   2: "ascii-window",
@@ -149,11 +164,12 @@ function updateTaskbarState() {
     );
     const isOpen =
       windowElement.dataset.workspace === currentWorkspace &&
-      (windowElement !== asciiWindow || asciiWindowOpen);
+      openWindows.has(windowElement.id);
     button.classList.toggle("is-open", isOpen);
     button.classList.toggle(
       "is-focused",
       isOpen &&
+        !minimizedWindows.has(windowElement.id) &&
         lastFocusedWindowByWorkspace[currentWorkspace] === windowElement.id,
     );
   });
@@ -188,12 +204,19 @@ function setWorkspace(workspaceId) {
   });
   workspaceElements.forEach((element) => {
     const isOnWorkspace = element.dataset.workspace === workspaceId;
+    const isWindow = element.classList.contains("window");
     element.hidden =
-      !isOnWorkspace || (element === asciiWindow && !asciiWindowOpen);
+      !isOnWorkspace ||
+      (isWindow &&
+        (!openWindows.has(element.id) || minimizedWindows.has(element.id)));
   });
   openAsciiButton.setAttribute(
     "aria-expanded",
-    String(workspaceId === "2" && asciiWindowOpen),
+    String(
+      workspaceId === "2" &&
+        openWindows.has(asciiWindow.id) &&
+        !minimizedWindows.has(asciiWindow.id),
+    ),
   );
 
   const focusedWindowId = lastFocusedWindowByWorkspace[workspaceId];
@@ -276,23 +299,70 @@ window.addEventListener("resize", () => {
   });
 });
 
-function showAsciiWindow(focusCloseButton) {
-  asciiWindowOpen = true;
-  setWorkspace("2");
-  if (focusCloseButton) closeAsciiButton.focus();
+function openWindow(windowElement) {
+  openWindows.add(windowElement.id);
+  minimizedWindows.delete(windowElement.id);
+  setWorkspace(windowElement.dataset.workspace);
+  focusWindow(windowElement);
+}
+
+function getFallbackWindow(closedWindow) {
+  return Array.from(draggableWindows).find(
+    (windowElement) =>
+      windowElement !== closedWindow &&
+      windowElement.dataset.workspace === currentWorkspace &&
+      openWindows.has(windowElement.id) &&
+      !minimizedWindows.has(windowElement.id),
+  );
+}
+
+function minimizeWindow(windowElement) {
+  if (!openWindows.has(windowElement.id)) return;
+
+  focusWindow(windowElement);
+  minimizedWindows.add(windowElement.id);
+  const fallbackWindow = getFallbackWindow(windowElement);
+  if (lastFocusedWindowByWorkspace[currentWorkspace] === windowElement.id) {
+    lastFocusedWindowByWorkspace[currentWorkspace] =
+      fallbackWindow ? fallbackWindow.id : null;
+  }
+  setWorkspace(currentWorkspace);
+  const focusTarget = fallbackWindow ?? windowElement;
+  taskbarButtonByWindowId.get(focusTarget.id).focus();
+}
+
+function closeWindow(windowElement) {
+  if (!openWindows.has(windowElement.id)) return;
+
+  focusWindow(windowElement);
+  openWindows.delete(windowElement.id);
+  minimizedWindows.delete(windowElement.id);
+  const fallbackWindow = getFallbackWindow(windowElement);
+  if (lastFocusedWindowByWorkspace[currentWorkspace] === windowElement.id) {
+    lastFocusedWindowByWorkspace[currentWorkspace] =
+      fallbackWindow ? fallbackWindow.id : null;
+  }
+  setWorkspace(currentWorkspace);
+  const focusTarget = fallbackWindow ?? windowElement;
+  taskbarButtonByWindowId.get(focusTarget.id).focus();
 }
 
 openAsciiButton.addEventListener("click", () => {
-  showAsciiWindow(true);
+  openWindow(asciiWindow);
+  closeButtonByWindowId.get(asciiWindow.id).focus();
 });
 
-closeAsciiButton.addEventListener("click", () => {
-  asciiWindowOpen = false;
-  asciiWindow.hidden = true;
-  openAsciiButton.setAttribute("aria-expanded", "false");
-  lastFocusedWindowByWorkspace["2"] = null;
-  updateTaskbarState();
-  asciiTaskbarButton.focus();
+windowActionButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const windowElement = document.getElementById(
+      button.dataset.windowTarget,
+    );
+    if (button.dataset.windowAction === "minimize") {
+      minimizeWindow(windowElement);
+    } else {
+      closeWindow(windowElement);
+    }
+  });
 });
 
 taskbarButtons.forEach((button) => {
@@ -300,15 +370,7 @@ taskbarButtons.forEach((button) => {
     const windowElement = document.getElementById(
       button.dataset.taskbarTarget,
     );
-    if (windowElement === asciiWindow) {
-      showAsciiWindow(false);
-      return;
-    }
-
-    if (windowElement.dataset.workspace !== currentWorkspace) {
-      setWorkspace(windowElement.dataset.workspace);
-    }
-    focusWindow(windowElement);
+    openWindow(windowElement);
     if (windowElement.classList.contains("terminal-window")) {
       commandInput.focus();
     }

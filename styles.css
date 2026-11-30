@@ -273,63 +273,40 @@ input:focus-visible {
 .window-controls {
   display: flex;
   order: 2;
-  gap: 5px;
+  gap: 4px;
   margin-left: auto;
 }
 
 .window-control {
   display: grid;
-  width: 13px;
-  height: 13px;
+  width: 20px;
+  height: 20px;
   place-items: center;
-  border: 1px solid currentColor;
-  border-radius: 3px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
   background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
 }
 
 .window-control--close {
   color: var(--pink);
-}
-
-.window-control--min {
-  color: #aaa1b1;
-}
-
-.window-control--max {
-  color: #aaa1b1;
-}
-
-.window-control--min {
-  order: 1;
-}
-
-.window-control--max {
   order: 2;
 }
 
-.window-control--close {
-  order: 3;
+.window-control--min {
+  color: #aaa1b1;
+  order: 1;
 }
 
-.window-control--min::before {
-  width: 6px;
-  height: 1px;
-  background: currentColor;
-  content: "";
-}
-
-.window-control--max::before {
-  width: 6px;
-  height: 6px;
-  border: 1px solid currentColor;
-  content: "";
-}
-
-.window-control--close::before {
-  content: "×";
-  font-family: var(--sans);
-  font-size: 11px;
-  line-height: 1;
+.window-control:hover {
+  border-color: rgba(196, 164, 232, 0.28);
+  color: var(--ink);
+  background: rgba(196, 164, 232, 0.08);
 }
 
 .window-title {
@@ -367,12 +344,10 @@ input:focus-visible {
   content: "TXT";
 }
 
-.window-menu {
-  order: 3;
-  margin-left: 8px;
-  color: #aaa1b1;
-  font-size: 15px;
-  line-height: 1;
+.window-control--close:hover {
+  border-color: rgba(243, 142, 174, 0.28);
+  color: var(--pink);
+  background: rgba(243, 142, 174, 0.08);
 }
 
 .terminal-window {
@@ -597,21 +572,6 @@ input:focus-visible {
   font-size: clamp(7px, 0.65vw, 9px);
   line-height: 1.3;
   white-space: pre;
-}
-
-.ascii-window-close {
-  padding: 2px 6px;
-  border: 0;
-  color: #c6bec8;
-  background: transparent;
-  cursor: pointer;
-  font: inherit;
-  font-size: 16px;
-  line-height: 1;
-}
-
-.ascii-window-close:hover {
-  color: var(--pink);
 }
 
 .window-bar--compact {
