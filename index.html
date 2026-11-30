@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="linux like thingyyyy" />
     <meta name="theme-color" content="#26242b" />
-    <title>agustina@KDE Plasma</title>
+    <title>agustina@Hyprland</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
@@ -16,7 +16,7 @@
         <div class="topbar__left">
           <a class="brand" href="#inicio" aria-label="Inicio">
             <img class="brand__mark" src="assets/favicon.svg" alt="" />
-            <span class="brand__name">KDE Plasma</span>
+            <span class="brand__name">Hyprland</span>
           </a>
           <nav class="workspaces" aria-label="Espacios de trabajo">
             <button
@@ -58,7 +58,7 @@
           </nav>
         </div>
 
-        <a class="topbar__title" href="#inicio">agustina@KDE Plasma: ~</a>
+        <a class="topbar__title" href="#inicio">agustina@Hyprland: ~</a>
 
         <div class="system-tray" aria-label="Estado del sistema">
           <span class="tray-divider" aria-hidden="true"></span>
@@ -85,18 +85,9 @@
               >
                 <span aria-hidden="true">−</span>
               </button>
-              <button
-                class="window-control window-control--close"
-                type="button"
-                data-window-action="close"
-                data-window-target="terminal-window"
-                aria-label="Cerrar terminal"
-              >
-                <span aria-hidden="true">×</span>
-              </button>
             </div>
             <h1 class="window-title" id="terminal-title">
-              kitty — agustina@kde-plasma
+              kitty — agustina@hyprland
             </h1>
           </div>
           <div class="terminal-content">
@@ -107,7 +98,7 @@
             ></div>
             <form class="terminal-input" id="terminal-form" autocomplete="off">
               <label class="prompt" for="command-input"
-                >agustina@kde-plasma</label
+                >agustina@hyprland</label
               >
               <span class="path"> ~ </span><span class="dollar">$</span>
               <input
@@ -123,7 +114,7 @@
             <div id="intro">
               <div class="terminal-intro">
                 <p class="terminal-command">
-                  <span class="prompt">agustina@kde-plasma</span
+                  <span class="prompt">agustina@hyprland</span
                   ><span class="path"> ~ </span
                   ><span class="dollar">$</span> fastfetch
                 </p>
@@ -151,8 +142,8 @@
                       ><span class="fetch-value">kitty</span>
                     </p>
                     <p>
-                      <span class="fetch-key">de</span
-                      ><span class="fetch-value">KDE Plasma</span>
+                      <span class="fetch-key">wm</span
+                      ><span class="fetch-value">Hyprland</span>
                     </p>
                     <div class="color-palette" aria-label="Paleta de colores">
                       <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -219,15 +210,6 @@
               >
                 <span aria-hidden="true">−</span>
               </button>
-              <button
-                class="window-control window-control--close"
-                type="button"
-                data-window-action="close"
-                data-window-target="welcome-window"
-                aria-label="Cerrar welcome.txt"
-              >
-                <span aria-hidden="true">×</span>
-              </button>
             </div>
           </div>
           <div class="profile-content">
@@ -270,15 +252,6 @@
                 aria-label="Minimizar ascii.txt"
               >
                 <span aria-hidden="true">−</span>
-              </button>
-              <button
-                class="window-control window-control--close"
-                type="button"
-                data-window-action="close"
-                data-window-target="ascii-window"
-                aria-label="Cerrar ascii.txt"
-              >
-                <span aria-hidden="true">×</span>
               </button>
             </div>
           </div>
@@ -333,36 +306,6 @@
             >
           </div>
         </section>
-
-        <div
-          class="desktop-shortcuts"
-          data-workspace="1"
-          aria-label="Accesos rápidos"
-        >
-          <a
-            class="shortcut"
-            href="https://agustinasmontoro.vercel.app/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span class="shortcut-icon shortcut-icon--folder">▰</span>
-            <span>portfolio.url</span>
-          </a>
-          <a class="shortcut" href="#command-input" aria-label="Abrir terminal">
-            <span class="shortcut-icon shortcut-icon--terminal">$_</span>
-            <span>terminal</span>
-          </a>
-          <button
-            class="shortcut ascii-shortcut"
-            type="button"
-            data-open-ascii
-            aria-controls="ascii-window"
-            aria-expanded="false"
-          >
-            <span class="shortcut-icon shortcut-icon--text">TXT</span>
-            <span>ascii.txt</span>
-          </button>
-        </div>
 
         <div class="taskbar" role="group" aria-label="Barra de tareas">
           <button

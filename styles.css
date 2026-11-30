@@ -293,11 +293,6 @@ input:focus-visible {
   transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
 }
 
-.window-control--close {
-  color: var(--pink);
-  order: 2;
-}
-
 .window-control--min {
   color: #aaa1b1;
   order: 1;
@@ -342,12 +337,6 @@ input:focus-visible {
 .ascii-window .window-title::before {
   color: var(--pink);
   content: "TXT";
-}
-
-.window-control--close:hover {
-  border-color: rgba(243, 142, 174, 0.28);
-  color: var(--pink);
-  background: rgba(243, 142, 174, 0.08);
 }
 
 .terminal-window {
@@ -651,64 +640,6 @@ input:focus-visible {
   font-weight: 400;
 }
 
-.desktop-shortcuts {
-  position: absolute;
-  top: 33%;
-  right: 3%;
-  display: grid;
-  gap: 16px;
-}
-
-.shortcut {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  width: 64px;
-  padding: 0;
-  border: 0;
-  color: #fff;
-  background: transparent;
-  font-family: var(--mono);
-  font-size: 8px;
-  text-align: center;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
-  transition: transform 160ms ease;
-  cursor: pointer;
-}
-
-.shortcut:hover {
-  transform: translateY(-3px);
-}
-
-.shortcut-icon {
-  display: grid;
-  width: 40px;
-  height: 37px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 9px;
-  box-shadow: 0 5px 14px rgba(20, 17, 19, 0.22);
-  font-size: 20px;
-}
-
-.shortcut-icon--folder {
-  color: #544032;
-  background: linear-gradient(145deg, #f8daa1, #eab879);
-}
-
-.shortcut-icon--terminal {
-  color: #3c3742;
-  background: linear-gradient(145deg, #c2dfe5, #e5c4d9);
-}
-
-.shortcut-icon--text {
-  color: #302b39;
-  background: linear-gradient(145deg, #d7c3ec, #a9dce1);
-  font-size: 12px;
-  font-family: var(--pixel);
-  font-weight: 500;
-}
-
 .taskbar {
   position: absolute;
   z-index: 1000;
@@ -804,10 +735,6 @@ input:focus-visible {
   .ascii-window {
     left: 16%;
     width: 78vw;
-  }
-
-  .desktop-shortcuts {
-    right: 1%;
   }
 
 }
@@ -926,26 +853,6 @@ input:focus-visible {
 
   .profile-copy h2 {
     font-size: 30px;
-  }
-
-  .desktop-shortcuts {
-    top: 16px;
-    right: 14px;
-    display: flex;
-    gap: 9px;
-  }
-
-  .shortcut {
-    width: 48px;
-    gap: 3px;
-    font-size: 7px;
-  }
-
-  .shortcut-icon {
-    width: 29px;
-    height: 27px;
-    border-radius: 7px;
-    font-size: 15px;
   }
 
 }
